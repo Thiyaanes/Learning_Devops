@@ -1,11 +1,16 @@
 name: spring_ci_yaml to docker
 # run_name: ${{ github.actor }}
 on:
+    workflow_dispatch:
     push:
+        branches:
+            - main
+        paths:
+            - 'docker/app1-hello/springboot/hello-spring'
     # pull_request:
-    # workflow_dispatch:
+
 jobs:
-    spring_build:
+    spring_build: 
         runs-on: ubuntu-latest
         steps:
             - name: checkout code

@@ -1,0 +1,50 @@
+name: nodejs_ci_yaml
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+    nodejs_build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v3
+            
+            - name: setup Node.JS
+              uses: actions/setup-node@v7
+              with:
+                node-version: '25'
+
+            - name: install dependencies
+              working-directory: docker/app1-hello/node
+              run: npm ci
+
+            - name: run tests (if any tests)
+              working-directory: docker/app1-hello/node
+              run: npm test --if-present
+
+    docker_build:
+        runs-on: ubuntu-latest
+        needs: nodejs_build
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v3
+              
+            - name: setup Node.JS
+              uses: actions/setup-node@v7
+
+            - name: login to dockerhub
+              uses: docker/login-action@v4
+              with:
+                username: ${{ secrets.DOCKER_USERNAME }}
+                password: ${{ secrets.DOCKER_TOKEN }}
+
+            - name: build and push docker image
+              uses: docker/build-push-action@v5
+              with:
+                context: /docker/app1-hello/node
+                push: true
+                tags: ${{ secrets.DOCKER_USERNAME }}/hello-nodejs:latest
+
+
