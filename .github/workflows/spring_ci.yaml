@@ -53,7 +53,7 @@ jobs:
                 username: ${{ secrets.DOCKER_USERNAME }}
                 password: ${{ secrets.DOCKER_TOKEN }}
 
-            - name: build and push docker image
+            - name: build and push docker image test
               uses: docker/build-push-action@v7
               with:
                 context: docker/app1-hello/springboot/hello-spring
