@@ -43,7 +43,7 @@ jobs:
             - name: build and push docker image
               uses: docker/build-push-action@v5
               with:
-                context: /docker/app1-hello/node
+                context: docker/app1-hello/node
                 push: true
                 tags: ${{ secrets.DOCKER_USERNAME }}/hello-nodejs:latest1
 
