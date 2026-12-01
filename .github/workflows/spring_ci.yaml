@@ -58,7 +58,8 @@ jobs:
               with:
                 context: docker/app1-hello/springboot/hello-spring
                 push: true
-                tags: user/app:latest
+                tags: |
+                   ${{ secrets.DOCKER_USERNAME }}/app:latest
 
 
 
