@@ -18,7 +18,7 @@ jobs:
 
             - name: install dependencies
               working-directory: docker/app1-hello/node
-              run: npm ci
+              run: npm install
 
             - name: run tests (if any tests)
               working-directory: docker/app1-hello/node
