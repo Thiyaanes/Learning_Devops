@@ -19,7 +19,6 @@ jobs:
               uses: actions/setup-python@v7
               with:
                 python-version: '3.13' 
-            - run: python main.py
 
             - name: install dependencies
               working-directory: docker/app1-hello/python
