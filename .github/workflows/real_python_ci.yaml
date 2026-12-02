@@ -2,10 +2,10 @@ name: python_ci
 
 on:
     push: 
-        branches:
-            - main
-        paths:
-            - 'docker/app1-hello/python'
+        # branches:
+        #     - main
+        # paths:
+        #     - 'docker/app1-hello/python'   
     workflow_dispatch:
 
 jobs:
